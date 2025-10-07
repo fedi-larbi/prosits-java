@@ -1,48 +1,35 @@
 public class ZooManagement {
-
     public static void main(String[] args) {
+        // Test existing functionality
         Animal lion = new Animal();
-        lion.setName ("Simba");
+        lion.setName("Simba");
         lion.setAge(8);
         lion.setFamily("cats");
         lion.setMammal(true);
 
         Zoo myZoo = new Zoo("Wildlife Park", "Ariana");
-        Zoo notMyZoo = new Zoo("WaterPark", "Siliana");
 
 
-        Animal dog = new Animal("Canine", "Snoopy", 2, true);
+        aquatic aquatic = new aquatic();
+        Terrestrial terrestrial = new Terrestrial();
+        Dolphin dolphin = new Dolphin("Delphinidae", "Flipper", 5, true, "Ocean", 35.5f);
+        Panguin penguin = new Panguin("Spheniscidae", "Pingu", 3, true, "Antarctic", 50.0f);
 
 
-        System.out.println(myZoo.addAnimal(lion));
-        System.out.println(myZoo.addAnimal(dog));
+        System.out.println("=== toString() outputs ===");
+        System.out.println("Aquatic: " + aquatic);
+        System.out.println("Terrestrial: " + terrestrial);
+        System.out.println("Dolphin: " + dolphin);
+        System.out.println("Penguin: " + penguin);
 
+
+        System.out.println("\n=== swim() method ===");
+        aquatic.swim();
+        dolphin.swim();
+        penguin.swim();
+
+        myZoo.addAnimal(dolphin);
+        myZoo.addAnimal(penguin);
         myZoo.displayAnimals();
-
-        System.out.println(myZoo.searchAnimal(dog));
-        Animal dog2 = new Animal("Canine", "lll", 2, true);
-        System.out.println(myZoo.searchAnimal(dog2));
-
-        //   System.out.println(myZoo.removeAnimal(dog));
-        myZoo.displayAnimals();
-
-
-        System.out.println(myZoo);
-
-        myZoo.addAnimal(lion);
-        myZoo.addAnimal(dog);
-        myZoo.addAnimal(dog2);
-        myZoo.displayAnimals();
-        System.out.println("a" + myZoo.removeAnimal(lion));
-        myZoo.displayAnimals();
-        System.out.println("a" + myZoo.removeAnimal(dog2));
-        myZoo.displayAnimals();
-        System.out.println("a" + myZoo.removeAnimal(dog));
-        myZoo.displayAnimals();
-
-//        System.out.println(Zoo.comparerZoo(myZoo, notMyZoo));
-//        System.out.println(myZoo.isZooFull());
-
     }
-
 }
