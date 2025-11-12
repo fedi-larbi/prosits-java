@@ -3,17 +3,17 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
+public class SocieteArrayList implements IGestion<Employe> {
 
     private final List<Employe> employes = new ArrayList<>();
 
     @Override
     public void ajouterEmploye(Employe e) {
-        // Empêcher les doublons par id
+        // Empêche l'ajout si un employé "égal" (id & nom) existe déjà
         if (!rechercherEmploye(e)) {
             employes.add(e);
         } else {
-            System.out.println("⚠️ Employé avec id=" + e.getId() + " déjà existant. Ajout ignoré.");
+            System.out.println("⚠️ Employé déjà existant (même id & nom). Ajout ignoré: " + e);
         }
     }
 
@@ -30,7 +30,7 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
 
     @Override
     public boolean rechercherEmploye(Employe t) {
-        // grâce à equals/hashCode basé sur id
+        // Utilise equals (id & nom) redéfini dans Employe
         return employes.contains(t);
     }
 
@@ -38,7 +38,7 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     public void supprimerEmploye(Employe t) {
         boolean removed = employes.remove(t);
         if (!removed) {
-            System.out.println("ℹ️ Aucun employé supprimé (introuvable).");
+            System.out.println("ℹ️ Aucun employé supprimé (introuvable via equals id&nom).");
         }
     }
 
@@ -55,13 +55,13 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
 
     @Override
     public void trierEmployeParId() {
-        // s'appuie sur Comparable<Employe> (id)
+        // Tri naturel (Comparable) → par id
         Collections.sort(employes);
     }
 
     @Override
     public void trierEmployeParNomDépartementEtGrade() {
-        // Comparator: nomDepartement (A→Z, insensible à la casse), puis grade (croissant), puis nom (A→Z, insensible à la casse)
+        // Comparator: département (A→Z, insensible casse), puis grade (croissant), puis nom (A→Z)
         Comparator<Employe> cmp = Comparator
                 .comparing(Employe::getNomDepartement, String.CASE_INSENSITIVE_ORDER)
                 .thenComparingInt(Employe::getGrade)
@@ -70,20 +70,7 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
         employes.sort(cmp);
     }
 
-    @Override
-    public List<Employe> rechercherParDepartement(String nomDepartement) {
-        List<Employe> res = new ArrayList<>();
-        if (nomDepartement == null) return res;
-
-        for (Employe e : employes) {
-            if (e.getNomDepartement() != null && e.getNomDepartement().equalsIgnoreCase(nomDepartement)) {
-                res.add(e);
-            }
-        }
-        return res;
-    }
-
-    // Méthode utilitaire (facultative) pour obtenir la liste (lecture seule)
+    // (Optionnel) Accès en lecture seule à la liste
     public List<Employe> getEmployes() {
         return List.copyOf(employes);
     }

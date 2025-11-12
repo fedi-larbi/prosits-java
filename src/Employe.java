@@ -7,11 +7,10 @@ public class Employe implements Comparable<Employe> {
     private String nomDepartement;
     private int grade;
 
-    // Constructeur par défaut
-    public Employe() {
-    }
+    // 1) Constructeur sans paramètre
+    public Employe() {}
 
-    // Constructeur paramétré
+    // 2) Constructeur paramétré
     public Employe(int id, String nom, String prenom, String nomDepartement, int grade) {
         this.id = id;
         this.nom = nom;
@@ -20,7 +19,7 @@ public class Employe implements Comparable<Employe> {
         this.grade = grade;
     }
 
-    // Getters / Setters
+    // Getters & Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -48,23 +47,23 @@ public class Employe implements Comparable<Employe> {
                 '}';
     }
 
-    // Tri naturel par id
+    // Tri naturel: par id (Comparable)
     @Override
     public int compareTo(Employe other) {
         return Integer.compare(this.id, other.id);
     }
 
-    // equals/hashCode basés sur id (id supposé unique)
+    // equals/hashCode selon id ET nom (conformément au sujet)
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Employe)) return false;
         Employe employe = (Employe) o;
-        return id == employe.id;
+        return id == employe.id && Objects.equals(nom, employe.nom);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(id, nom);
     }
 }

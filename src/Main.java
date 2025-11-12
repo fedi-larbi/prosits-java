@@ -4,15 +4,22 @@ public class Main {
     public static void main(String[] args) {
         SocieteArrayList societe = new SocieteArrayList();
 
-        // Ajout d’employés
-        societe.ajouterEmploye(new Employe(3, "BenAli", "Sami", "IT", 2));
-        societe.ajouterEmploye(new Employe(1, "Trabelsi", "Mouna", "RH", 3));
-        societe.ajouterEmploye(new Employe(2, "Khaled", "Fares", "IT", 1));
-        societe.ajouterEmploye(new Employe(5, "Amira", "Nesrine", "Comptabilite", 2));
-        societe.ajouterEmploye(new Employe(4, "Zied", "Amine", "IT", 2));
+        // Ajouts
+        Employe e1 = new Employe(1, "Trabelsi", "Mouna", "RH", 3);
+        Employe e2 = new Employe(2, "Khaled", "Fares", "IT", 1);
+        Employe e3 = new Employe(3, "BenAli", "Sami", "IT", 2);
+        Employe e4 = new Employe(4, "Amira", "Nesrine", "Comptabilite", 2);
+        Employe e5 = new Employe(5, "Zied", "Amine", "IT", 2);
 
-        // Tentative de doublon (même id)
-        societe.ajouterEmploye(new Employe(3, "Dup", "Test", "IT", 5));
+        societe.ajouterEmploye(e1);
+        societe.ajouterEmploye(e2);
+        societe.ajouterEmploye(e3);
+        societe.ajouterEmploye(e4);
+        societe.ajouterEmploye(e5);
+
+        // Doublon (même id & nom → equals vrai)
+        Employe doublon = new Employe(3, "BenAli", "AutrePrenom", "AutreDep", 9);
+        societe.ajouterEmploye(doublon);
 
         System.out.println("\n=== Liste initiale ===");
         societe.displayEmploye();
@@ -21,30 +28,23 @@ public class Main {
         System.out.println("\nRecherche par nom 'Khaled' : " + societe.rechercherEmploye("Khaled"));
         System.out.println("Recherche par nom 'Inconnu' : " + societe.rechercherEmploye("Inconnu"));
 
-        // Recherche par instance (id)
-        Employe eTest = new Employe(2, "Khaled", "Fares", "IT", 1);
-        System.out.println("\nRecherche par instance (id=2) : " + societe.rechercherEmploye(eTest));
+        // Recherche par instance (equals: id & nom)
+        Employe probe = new Employe(2, "Khaled", "X", "Y", 99);
+        System.out.println("\nRecherche par instance (id=2 & nom='Khaled') : " + societe.rechercherEmploye(probe));
 
-        // Tri naturel par id
+        // Tri par id
         societe.trierEmployeParId();
         System.out.println("\n=== Tri par id ===");
         societe.displayEmploye();
 
-        // Tri personnalisé: département, grade, nom
+        // Tri par Département, puis Grade, puis Nom
         societe.trierEmployeParNomDépartementEtGrade();
         System.out.println("\n=== Tri par Département, puis Grade, puis Nom ===");
         societe.displayEmploye();
 
-        // Recherche avancée par département
-        List<Employe> itList = societe.rechercherParDepartement("IT");
-        System.out.println("\n=== Employés du département 'IT' ===");
-        for (Employe e : itList) {
-            System.out.println(e);
-        }
-
-        // Suppression
-        societe.supprimerEmploye(eTest);
-        System.out.println("\n=== Après suppression de l'employé id=2 ===");
+        // Suppression (via equals id&nom)
+        societe.supprimerEmploye(probe);
+        System.out.println("\n=== Après suppression de (id=2, nom='Khaled') ===");
         societe.displayEmploye();
     }
 }
